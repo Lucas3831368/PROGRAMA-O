@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site de Jogos</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      color: #333;
+    }
+
+    header {
+      background-color: #222;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      display: inline;
+      margin-right: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .container {
+      width: 80%;
+      margin: 20px auto;
+    }
+
+    .highlight {
+      background-color: #444;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .highlight h2 {
+      font-size: 28px;
+    }
+
+    .game-section {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .game {
+      background-color: #fff;
+      width: 30%;
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .game h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .game p {
+      font-size: 16px;
+    }
+
+    .game button {
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .game button:hover {
+      background-color: #218838;
+    }
+
+    .footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+
+    .news {
+      background-color: #ddd;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+
+    .news h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .news ul {
+      list-style-type: none;
+    }
+
+    .news ul li {
+      margin-bottom: 10px;
+    }
+
+    .news ul li a {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .news ul li a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bem-vindo ao Mundo dos Jogos!</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Início</a></li>
+        <li><a href="#">Jogos</a></li>
+        <li><a href="#">Notícias</a></li>
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="highlight">
+      <h2>Destaques da Semana</h2>
+      <p>Confira os jogos mais populares e os lançamentos mais esperados do momento!</p>
+    </section>
+
+    <section class="game-section">
+      <div class="game">
+        <h3>Jogo 1: Aventura Fantástica</h3>
+        <p>Um jogo de ação e aventura repleto de mistérios e desafios épicos.</p>
+        <button onclick="window.location.href='https://exemplo.com/jogo1'">Jogar Agora</button>
+      </div>
+      <div class="game">
+        <h3>Jogo 2: Corrida Radical</h3>
+        <p>Prepare-se para acelerar em pistas emocionantes e super desafiadoras.</p>
+        <button onclick="window.location.href='https://exemplo.com/jogo2'">Jogar Agora</button>
+      </div>
+      <div class="game">
+        <h3>Jogo 3: Estratégia Suprema</h3>
+        <p>Um jogo de estratégia em tempo real onde você deve dominar territórios.</p>
+        <button onclick="window.location.href='https://exemplo.com/jogo3'">Jogar Agora</button>
+      </div>
+    </section>
+
+    <section class="news">
+      <h3>Últimas Notícias</h3>
+      <ul>
+        <li><a href="#">Novo DLC de Aventura Fantástica chega amanhã!</a></li>
+        <li><a href="#">Descubra os segredos do novo mapa de Corrida Radical.</a></li>
+        <li><a href="#">Estratégia Suprema será atualizado com novos modos de jogo.</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 Mundo dos Jogos - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Função para carregar jogos e mostrar detalhes na tela
+    const games = [
+      {
+        name: 'Aventura Fantástica',
+        description: 'Um jogo de ação e aventura repleto de mistérios e desafios épicos.',
+        link: 'https://exemplo.com/jogo1'
+      },
+      {
+        name: 'Corrida Radical',
+        description: 'Prepare-se para acelerar em pistas emocionantes e super desafiadoras.',
+        link: 'https://exemplo.com/jogo2'
+      },
+      {
+        name: 'Estratégia Suprema',
+        description: 'Um jogo de estratégia em tempo real onde você deve dominar territórios.',
+        link: 'https://exemplo.com/jogo3'
+      }
+    ];
+
+    function renderGames() {
+      const gameSection = document.querySelector('.game-section');
+      gameSection.innerHTML = ''; // Limpa a seção antes de renderizar
+
+      games.forEach(game => {
+        const gameElement = document.createElement('div');
+        gameElement.classList.add('game');
+        
+        gameElement.innerHTML = `
+          <h3>${game.name}</h3>
+          <p>${game.description}</p>
+          <button onclick="window.location.href='${game.link}'">Jogar Agora</button>
+        `;
+
+        gameSection.appendChild(gameElement);
+      });
+    }
+
+    window.onload = renderGames; // Chama a função para renderizar os jogos ao carregar a página
+  </script>
+</body>
+</html>
